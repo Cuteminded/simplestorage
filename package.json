@@ -1,0 +1,30 @@
+{
+    "name": "@cuteminded/simplestorage",
+    "description": "ESM JavaScript query-builder style wrapper for IndexedDB",
+    "version": "0.1.0",
+    "main": "./dist/index.js",
+    "module": "./dist/index.mjs",
+    "types": "./dist/index.d.ts",
+    "homepage": "https://lizzy.nu/",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Cuteminded/simplestorage.git"
+    },
+    "scripts": {
+        "build": "tsup",
+        "pub": "npm publish --access public",
+        "test": "npm run build && node --test test/*.test.js"
+    },
+    "keywords": [
+        "indexeddb",
+        "query-builder"
+    ],
+    "author": "Lizzy / CuteMinded",
+    "license": "MIT",
+    "type": "commonjs",
+    "devDependencies": {
+        "fake-indexeddb": "^6.2.5",
+        "tsup": "^8.5.1",
+        "typescript": "^6.0.2"
+    }
+}
