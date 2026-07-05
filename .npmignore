@@ -6,6 +6,7 @@ tsup.config.ts
 .DS_Store
 .gitignore
 .gitattributes
+README.md
 
 /.git
 /.github

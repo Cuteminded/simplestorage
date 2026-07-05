@@ -1,7 +1,7 @@
 {
     "name": "@cuteminded/simplestorage",
-    "description": "ESM JavaScript query-builder style wrapper for IndexedDB",
-    "version": "0.1.0",
+    "description": "Laravel Query Builder-like API on top of IndexedDB",
+    "version": "0.1.1",
     "main": "./dist/index.js",
     "module": "./dist/index.mjs",
     "types": "./dist/index.d.ts",
