@@ -7,6 +7,7 @@ const root = join(__dirname, "..");
 const output = join(root, "dist");
 const stage = join(output, "npm-package");
 const artifacts = ["index.js", "index.mjs", "index.global.js", "index.d.ts", "index.d.mts"];
+const documents = ["LICENSE", "README.md"];
 const manifest = require("../package.json");
 delete manifest.private;
 delete manifest.scripts;
@@ -16,7 +17,9 @@ mkdirSync(join(stage, "dist"), { recursive: true });
 for (const name of artifacts) {
   copyFileSync(join(output, name), join(stage, "dist", name));
 }
-copyFileSync(join(root, "LICENSE"), join(stage, "LICENSE"));
+for (const name of documents) {
+  copyFileSync(join(root, name), join(stage, name));
+}
 writeFileSync(join(stage, "package.json"), JSON.stringify(manifest, null, 2) + "\n");
 
 if (process.argv.includes("--check")) {
@@ -26,7 +29,7 @@ if (process.argv.includes("--check")) {
   });
   const [pack] = JSON.parse(result);
   const actual = pack.files.map(({ path }) => path).sort();
-  const expected = ["LICENSE", "package.json", ...artifacts.map((name) => `dist/${name}`)].sort();
+  const expected = [...documents, "package.json", ...artifacts.map((name) => `dist/${name}`)].sort();
   assert.deepEqual(actual, expected);
   console.log(actual.join("\n"));
 }
