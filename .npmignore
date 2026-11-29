@@ -12,5 +12,6 @@ README.md
 /.github
 /src
 /test
+/scripts
 /.vscode
 /node_modules

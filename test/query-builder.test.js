@@ -15,15 +15,15 @@ test("query builder supports insert, filtering, update, and delete", async () =>
       users: {
         keyPath: "id",
         autoIncrement: true,
-        indexes: [{ name: "email", keyPath: "email", options: { unique: true } }]
-      }
-    }
+        indexes: [{ name: "email", keyPath: "email", options: { unique: true } }],
+      },
+    },
   });
 
   await db.table("users").insert([
     { name: "lizzy", age: 25, email: "lizzy@example.com" },
     { name: "Alex", age: 26, email: "alex@example.com" },
-    { name: "Mina", age: 40, email: "mina@example.com" }
+    { name: "Mina", age: 40, email: "mina@example.com" },
   ]);
 
   const adults = await db.table("users").where("age", ">=", 30).orderBy("age", "desc").get();
